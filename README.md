@@ -1,0 +1,30 @@
+# Northstar – the navigator (test releases)
+
+Off-road motorcycle navigation for Android: offline maps, GPX tracks to follow, large controls for gloves.
+No account, no cloud, no ads, no tracking.
+
+This repository only hosts the **APK releases for testers**. Install and update them with
+[Obtainium](https://github.com/ImranR98/Obtainium) (recommended) or download the APK from
+[Releases](../../releases) by hand. Requires Android 10 or newer.
+
+## Install with Obtainium
+
+1. Install Obtainium (from its [GitHub releases](https://github.com/ImranR98/Obtainium/releases) or F-Droid).
+2. In Obtainium tap **Add App** and paste this URL: `https://github.com/duc985/northstar-releases`
+3. Tap **Add**, then **Install**. Allow Obtainium to install apps when Android asks.
+4. Obtainium checks for new versions and offers each update.
+
+Feedback and bug reports: open an [issue](../../issues) here.
+
+## License and source code
+
+Northstar is free software under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
+It is a modified version of **Ivan, the navigator** ([github.com/dbuelow/ivan-navigator](https://github.com/dbuelow/ivan-navigator)),
+also GPL-3.0; all copyright and license notices of the original work are kept.
+
+**Source code offer:** everyone who received a Northstar APK from this repository can get the complete
+corresponding source code of that version, free of charge, by opening an [issue](../../issues) here.
+This offer is valid for at least three years after the release.
+
+Maps: [OpenAndroMaps](https://www.openandromaps.org), CC BY-NC-ND 4.0 – downloaded in the app, never sold.
+Elevate theme by OpenAndroMaps, shipped unchanged.
