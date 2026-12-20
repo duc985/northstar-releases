@@ -18,7 +18,7 @@ This repository only hosts the **APK releases for testers**. Install and update 
 
 The user guide explains every screen and setting of the app.
 
-- **[Download the user guide (PDF, version 0.5.6)](https://github.com/duc985/northstar-releases/releases/download/v0.6.0/Northstar-User-Guide-0.5.6.pdf)**
+- **[Download the user guide (PDF, newest version)](https://github.com/duc985/northstar-releases/releases/latest/download/Northstar-User-Guide.pdf)**
 - The newest guide is always attached to the [latest release](../../releases/latest) under **Assets**.
 
 Feedback and bug reports: open an [issue](../../issues) here.
