@@ -10,8 +10,9 @@ someone presses **Publish release**.
 2. Here: **[Actions › Release](../../actions/workflows/release.yml) › Run workflow** (works on a phone too).
    Tests, lint and the build take about ten minutes.
 3. The run then waits: **Review deployments › release › Approve and deploy**. Only now is the key used.
-4. The new draft is in [Releases](../../releases). Install its APK on your own device, edit the text, replace the user guide if
-   there is a newer one.
+4. The new draft is in [Releases](../../releases). Install its APK on your own device, and edit the text.
+   The [user guide](https://northstar-offroad-navigation-and-dashboard.readthedocs.io/en/latest/) updates itself with every
+   change on `main` of the source code.
 5. **Edit draft › Publish release.** Obtainium now offers the version to the testers.
 
 Problem found in step 4? Delete the draft, fix it, and start again with a new version number.
