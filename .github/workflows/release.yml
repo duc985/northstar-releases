@@ -1,0 +1,110 @@
+# Builds a Northstar version from the public source code, signs it and puts it into a DRAFT release.
+# Testers (Obtainium) don't see a draft: they get the version only when someone opens the draft and presses "Publish release".
+#
+# Start: Actions › Release › Run workflow. How it works and how to set up the key: RELEASING.md
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Commit or tag of the source code, on its main branch
+        default: main
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  SOURCE: duc985/northstar-offroad-navigation
+
+jobs:
+  # Runs Gradle and all its plugins, so it never gets the key
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      code: ${{ steps.version.outputs.code }}
+      commit: ${{ steps.version.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: releases
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          path: source
+          persist-credentials: false
+      - name: Version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: releases/.github/scripts/version.sh source >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      # Same build as F-Droid (assembleRelease), so that both have the same content
+      - name: Unit tests, lint, release build
+        working-directory: source
+        run: ./gradlew :core:test testDebugUnitTest lint assembleRelease
+      - name: Collect
+        run: |
+          mkdir out
+          cp source/app/build/outputs/apk/release/app-release-unsigned.apk out/unsigned.apk
+          cp "source/fastlane/metadata/android/en-US/changelogs/${{ steps.version.outputs.code }}.txt" out/changelog.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            source/**/build/reports/tests/
+            source/**/build/reports/lint-results-*.html
+          retention-days: 7
+
+  # The only job with the key. It runs nothing from the source code: only the scripts of this repository and apksigner
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+          path: in
+      - name: Sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PROPERTIES: ${{ secrets.KEYSTORE_PROPERTIES }}
+          VERSION: ${{ needs.build.outputs.version }}
+          CODE: ${{ needs.build.outputs.code }}
+        run: .github/scripts/sign.sh in/unsigned.apk "Northstar-$VERSION.apk"
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: .github/scripts/draft.sh "Northstar-$VERSION.apk" in/changelog.txt
