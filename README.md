@@ -29,9 +29,9 @@ Northstar is free software under the **GNU General Public License v3.0** (see [L
 It is a modified version of **Ivan, the navigator** ([github.com/dbuelow/ivan-navigator](https://github.com/dbuelow/ivan-navigator)),
 also GPL-3.0; all copyright and license notices of the original work are kept.
 
-**Source code offer:** everyone who received a Northstar APK from this repository can get the complete
-corresponding source code of that version, free of charge, by opening an [issue](../../issues) here.
-This offer is valid for at least three years after the release.
+**Source code:** [github.com/duc985/northstar-offroad-navigation](https://github.com/duc985/northstar-offroad-navigation).
+If you need the source of an older test version, open an [issue](../../issues) here; you get it free of charge, for at
+least three years after the release.
 
 Maps: [OpenAndroMaps](https://www.openandromaps.org), CC BY-NC-ND 4.0 – downloaded in the app, never sold.
 Elevate theme by OpenAndroMaps, shipped unchanged.
