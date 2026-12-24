@@ -21,7 +21,13 @@ The user guide explains every screen and setting of the app.
 - **[Download the latest user guide (PDF)](https://github.com/duc985/northstar-releases/releases/latest/download/Northstar-User-Guide.pdf)**
 - The newest guide is always attached to the [latest release](../../releases/latest) under **Assets**.
 
-Feedback and bug reports: open an [issue](../../issues) here.
+## Report a problem
+
+Fill in the **[bug report form](../../issues/new?template=bug_report.yml)** (needs a free GitHub account). Ideas and questions:
+open an [issue](../../issues/new/choose) and choose "Blank issue".
+
+Issues are public. Please don't attach debug logs or GPX files, they contain the places you rode; say that you have one,
+and we agree on a private way to send it.
 
 ## License and source code
 
