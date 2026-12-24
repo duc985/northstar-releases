@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in Northstar does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Northstar! Short answers are fine.
+
+        **This page is public.** Please do not attach debug logs or GPX files: they contain the places you rode. Check that screenshots don't show your home or other private places on the map.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead? You can drag screenshots into this field.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      description: What did you do just before? Does it happen every time?
+      placeholder: |
+        1. Started a track
+        2. Turned the tablet to portrait
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Northstar version
+      description: "In the app: Settings > ⓘ at the top right (About)."
+      placeholder: e.g. 0.7.3
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or tablet
+      description: Manufacturer and model
+      placeholder: e.g. Samsung Galaxy Tab Active5
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: "In the Android settings, usually under About phone or About tablet."
+      placeholder: e.g. 15
+    validations:
+      required: true
+  - type: input
+    id: accessories
+    attributes:
+      label: Connected devices
+      description: Only if they matter here, such as a handlebar remote, OBD2 adapter or LoRa node.
+      placeholder: e.g. DMD Remote 2 over Bluetooth
+  - type: dropdown
+    id: debug-log
+    attributes:
+      label: Do you have a debug log of it?
+      description: |
+        The debug log helps most with problems during a ride. Switch it on under Settings > System > Functions > Debug log, then ride again. It is off by default and records only while it is switched on.
+        Please don't attach the log here. If you have one, we agree in this issue on a private way to send it.
+      options:
+        - "Yes, I can send it privately"
+        - "No, the debug log was off"
+        - "Not a problem during a ride"
+    validations:
+      required: true
+  - type: input
+    id: log-time
+    attributes:
+      label: Date and time of the problem
+      description: Helps to find the spot in the debug log. About is fine.
+      placeholder: e.g. 2026-12-24, around 14:30
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not attached debug logs or GPX files, and my screenshots show no private places.
+          required: true
