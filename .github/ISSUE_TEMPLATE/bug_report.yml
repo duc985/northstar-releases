@@ -24,6 +24,13 @@ body:
         1. Started a track
         2. Turned the tablet to portrait
         3. ...
+  - type: textarea
+    id: crash-report
+    attributes:
+      label: Crash report
+      description: |
+        Only if Northstar crashed (version 0.7.5 or newer): Settings > System > Crash report > Copy, then paste it here. It contains no positions or track names.
+      render: text
   - type: input
     id: version
     attributes:
