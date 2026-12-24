@@ -1,4 +1,4 @@
-# Northstar – the navigator (test releases)
+# Northstar - Offroad Navigation and Dashboard (test releases)
 
 Off-road motorcycle navigation for Android: offline maps, GPX tracks to follow, large controls for gloves.
 No account, no cloud, no ads, no tracking.
