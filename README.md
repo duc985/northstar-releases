@@ -14,12 +14,10 @@ This repository only hosts the **APK releases for testers**. Install and update 
 3. Tap **Add**, then **Install**. Allow Obtainium to install apps when Android asks.
 4. Obtainium checks for new versions and offers each update.
 
-## User guide (PDF)
+## User guide
 
-The user guide explains every screen and setting of the app.
-
-- **[Download the latest user guide (PDF)](https://github.com/duc985/northstar-releases/releases/latest/download/Northstar-User-Guide.pdf)**
-- The newest guide is always attached to the [latest release](../../releases/latest) under **Assets**.
+The **[user guide](https://northstar-offroad-navigation-and-dashboard.readthedocs.io/en/latest/)** explains every screen
+and setting of the app, with pictures. It is always up to date.
 
 ## Report a problem
 
