@@ -6,7 +6,9 @@ GitHub builds the APK from the [public source code](https://github.com/duc985/no
 release key and puts it into a **draft release**. Obtainium and visitors don't see drafts: nothing reaches the testers before
 someone presses **Publish release**.
 
-1. In the source code: raise `versionName` and `versionCode`, add `changelogs/<versionCode>.txt`, merge to `main`.
+1. In the source code, in one pull request: raise `versionName` and `versionCode`, add `changelogs/<versionCode>.txt`, bring the user
+   guide up to date. When everything else is in it, add the label `screenshots`: it takes the pictures of the guide and commits them
+   to the pull request (about 15 minutes, only once per version). Then merge to `main`.
 2. Here: **[Actions › Release](../../actions/workflows/release.yml) › Run workflow** (works on a phone too).
    Tests, lint and the build take about ten minutes.
 3. The run then waits: **Review deployments › release › Approve and deploy**. Only now is the key used.
