@@ -36,7 +36,7 @@ body:
     attributes:
       label: Northstar version
       description: "In the app: Settings > ⓘ at the top right (About)."
-      placeholder: e.g. 0.7.3
+      placeholder: e.g. 0.7.6
     validations:
       required: true
   - type: input
