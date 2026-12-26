@@ -35,8 +35,9 @@ In a browser, also on a phone:
    ```
    https://github.com/duc985/northstar-offroad-navigation/releases/new?tag=v<version>&target=<commit>&title=Northstar+<version>
    ```
-2. Check the tag and the target, write "APK: https://github.com/duc985/northstar-releases/releases/tag/v<version>" into the
-   description, then **Publish release**. GitHub creates the tag with it.
+2. Check the tag and that **Target** shows the commit, not `main`. GitHub documents this address only for branches: if the target is
+   wrong, choose the commit under **Target › Recent commits**, or use git. Then write "APK: https://github.com/duc985/northstar-releases/releases/tag/v<version>" into the
+   description and press **Publish release**. GitHub creates the tag with it.
 
 With git instead, in a copy of the source code:
 
